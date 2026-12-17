@@ -4,13 +4,13 @@ import time
 
 import torch
 
-from model import GPT, SIZES
+from model import MyLM, SIZES
 
 size = sys.argv[1] if len(sys.argv) > 1 else "base"
 cfg = SIZES[size]
 dev = "cuda"
 print("GPU:", torch.cuda.get_device_name(0), "數量", torch.cuda.device_count())
-m = GPT(8000, **cfg).to(dev)
+m = MyLM(8000, **cfg).to(dev)
 print(size, "參數 %.1fM" % (sum(p.numel() for p in m.parameters()) / 1e6))
 opt = torch.optim.AdamW(m.parameters(), lr=1e-4)
 scaler = torch.amp.GradScaler()

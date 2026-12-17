@@ -4,7 +4,7 @@ import sys
 
 import torch
 
-from model import GPT
+from model import MyLM
 
 REP = 1.15  # 重複懲罰：1 = 不處理，越大越不重複
 
@@ -15,7 +15,7 @@ def load():
     ck = torch.load(path, map_location="cpu", weights_only=True)
     vocab = ck["vocab"]
     stoi = {c: i for i, c in enumerate(vocab)}
-    model = GPT(len(vocab), **ck["cfg"]).eval()
+    model = MyLM(len(vocab), **ck["cfg"]).eval()
     model.load_state_dict(ck["model"])
     # 玩具模型用 0；正式模型用 0.7 比較不會一直重複
     temp = 0.7 if len(vocab) > 100 else 0

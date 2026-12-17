@@ -48,7 +48,7 @@ class Block(nn.Module):
         return x + self.down(F.silu(self.gate(h)) * self.up(h))
 
 
-class GPT(nn.Module):
+class MyLM(nn.Module):
     def __init__(self, vocab, dim, layers, heads, block):
         super().__init__()
         self.block = block

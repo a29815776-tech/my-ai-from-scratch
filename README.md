@@ -1,6 +1,6 @@
-# my-ai: a small Chinese GPT trained from scratch
+# my-ai: a small Chinese language model trained from scratch
 
-A compact, readable GPT-style language model written and trained from scratch in PyTorch (no pretrained weights), built by a student as a learning project and for use in a self-hosted assistant.
+A compact, readable decoder-only Transformer language model written and trained from scratch in PyTorch (no pretrained weights), built by a student as a learning project and for use in a self-hosted assistant.
 
 - **Architecture** (`model.py`, ~100 lines): decoder-only Transformer with RoPE, RMSNorm and SwiGLU. Sizes: `tiny` (CPU sanity check), `small` (~30M), `base` (~91M).
 - **Training** (`train.py`): character-level vocabulary, resumable checkpoints, runs on free Kaggle T4 GPUs.

@@ -12,7 +12,7 @@ from collections import Counter
 import numpy as np
 import torch
 
-from model import GPT, SIZES
+from model import MyLM, SIZES
 
 PAD_UNK, EOS = 0, 1
 
@@ -62,7 +62,7 @@ def main():
     split = int(len(data) * 0.95)
     train, val = data[:split], data[split:]
 
-    model = GPT(len(vocab), **cfg).to(device)
+    model = MyLM(len(vocab), **cfg).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, betas=(0.9, 0.95), weight_decay=0.1)
     amp = device == "cuda"
     scaler = torch.amp.GradScaler(enabled=amp)
