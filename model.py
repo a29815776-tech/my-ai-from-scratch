@@ -1,4 +1,4 @@
-"""從零寫的小型 GPT（RoPE + RMSNorm + SwiGLU），不使用任何預訓練權重。"""
+"""從零寫的小型語言模型（RoPE + RMSNorm + SwiGLU），不使用任何預訓練權重。"""
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
